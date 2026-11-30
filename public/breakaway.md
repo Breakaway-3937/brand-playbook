@@ -1,6 +1,6 @@
 # Breakaway 3937 — Brand System
 
-Machine-readable extract of the Brand Playbook, v2.3 · 2026 season.
+Machine-readable extract of the Brand Playbook, v2.4 · 2026 season.
 Same values as `breakaway.css` and the playbook page. Paste into a README,
 a design doc, a Notion page, or an AI prompt when you need the system as text.
 
@@ -634,6 +634,7 @@ Who decides what, how a rule changes, and what changed.
 
 ### Changelog
 
+- **v2.4 · 2026-11-30** — New sections redrawn as readable layouts. Phone layout for the whole playbook. Sidebar follows you as you scroll. Studio preview fits the screen in every format, and the PNG matches the preview for long names.
 - **v2.3 · 2026-11-30** — Print values added to §03: closest Pantone (spot) and CMYK (process) for every brand colour, with a proof-before-first-order rule.
 - **v2.2 · 2026-11-30** — Added §06 *FIRST* & sponsor marks, §10 Photos & video, §12 Writing & word list, §13 Social accounts, §14 Accessibility and §21 Ownership & changes. Five checks added to §23. Hashtags capitalised for screen readers. Sections renumbered.
 - **v2.1 · 2026 season** — The playbook before this log began: layout studio, code library and checklist.
