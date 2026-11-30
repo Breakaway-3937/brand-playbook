@@ -1,6 +1,6 @@
 /* ==========================================================================
    Breakaway 3937 — brand CSS library
-   v2.4 · 2026 season · drop-in stylesheet for team sites, tools and apps.
+   v2.5 · 2026 season · drop-in stylesheet for team sites, tools and apps.
    Usage:  <link rel="stylesheet" href="breakaway.css">
    Fonts:  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
    Every value here is the same value printed in the Brand Playbook.
@@ -63,13 +63,16 @@
   --bw-body:"Roboto", system-ui, sans-serif;
   --bw-mono:ui-monospace, "JetBrains Mono", monospace;
   --bw-fs-display-xl:56px; --bw-lh-display-xl:1.0;
-  --bw-fs-display-l:40px;  --bw-lh-display-l:1.05;
-  --bw-fs-h1:30px;         --bw-lh-h1:1.1;
+  --bw-fs-display-l:36px;  --bw-lh-display-l:1.05;
+  --bw-fs-h1:28px;         --bw-lh-h1:1.15;
   --bw-fs-h2:22px;         --bw-lh-h2:1.25;
   --bw-fs-lead:18px;       --bw-lh-lead:1.6;
-  --bw-fs-body:16px;       --bw-lh-body:1.6;
-  --bw-fs-small:14px;      --bw-lh-small:1.5;
-  --bw-fs-eyebrow:12px;    --bw-ls-eyebrow:.16em;
+  /* scale: major third (×1.25) up from a 14px base — the base Material uses for
+     body text; Atlassian and IBM Carbon default to 14 too, with 16 for long-form */
+  --bw-fs-body-l:16px;     --bw-lh-body-l:1.6;   /* long-form reading */
+  --bw-fs-body:14px;       --bw-lh-body:1.6;     /* default: UI, cards, short text */
+  --bw-fs-small:12px;      --bw-lh-small:1.5;
+  --bw-fs-eyebrow:11px;    --bw-ls-eyebrow:.16em;
   --bw-fs-mono:13px;
 
   /* radius — Rounded */
@@ -126,6 +129,9 @@ body.bw {
 .bw-h2         { font-weight:600; font-size:var(--bw-fs-h2);         line-height:var(--bw-lh-h2); }
 .bw-lead  { font-size:var(--bw-fs-lead); line-height:var(--bw-lh-lead); color:var(--bw-n600); margin:0; }
 .bw-body  { font-size:var(--bw-fs-body); line-height:var(--bw-lh-body); margin:0; }
+.bw-body-l { font-size:var(--bw-fs-body-l); line-height:var(--bw-lh-body-l); margin:0; }
+/* Long-form wrapper: articles, handouts, anything read for more than a few lines. */
+.bw-prose { font-size:var(--bw-fs-body-l); line-height:var(--bw-lh-body-l); max-width:66ch; }
 .bw-small { font-size:var(--bw-fs-small); line-height:var(--bw-lh-small); color:var(--bw-n500); margin:0; }
 .bw-eyebrow {
   font-family:var(--bw-display); font-weight:600;
@@ -223,8 +229,8 @@ body.bw {
 .bw-input:focus, .bw-select:focus, .bw-textarea:focus { border-color:var(--bw-red); box-shadow:var(--bw-focus); }
 .bw-input::placeholder { color:var(--bw-n400); }
 .bw-on-dark .bw-input, .bw-on-dark .bw-textarea { background:#211d1f; border-color:var(--bw-n600); color:var(--bw-white); }
-.bw-help  { font-size:13px; color:var(--bw-n500); }
-.bw-error { font-size:13px; color:var(--bw-ember); }
+.bw-help  { font-size:var(--bw-fs-small); color:var(--bw-n500); }
+.bw-error { font-size:var(--bw-fs-small); color:var(--bw-ember); }
 
 /* --- 10. Table ---------------------------------------------------------- */
 .bw-table { width:100%; border-collapse:collapse; font-size:14px; }
