@@ -1,6 +1,6 @@
 # Breakaway 3937 — Brand System
 
-Machine-readable extract of the Brand Playbook, v2.4 · 2026 season.
+Machine-readable extract of the Brand Playbook, v2.5 · 2026 season.
 Same values as `breakaway.css` and the playbook page. Paste into a README,
 a design doc, a Notion page, or an AI prompt when you need the system as text.
 
@@ -199,13 +199,14 @@ install it, never set live text in it.
 | Token | Size / LH | Face | Use |
 |---|---|---|---|
 | Display XL | 56 / 1.0 | Chakra Petch 700 | Hero, social score |
-| Display L | 40 / 1.05 | Chakra Petch 700 | Page and slide titles |
-| H1 | 30 / 1.1 | Chakra Petch 700 | Section headings |
+| Display L | 36 / 1.05 | Chakra Petch 700 | Page and slide titles |
+| H1 | 28 / 1.15 | Chakra Petch 700 | Section headings |
 | H2 | 22 / 1.25 | Chakra Petch 600 | Subsections |
 | Lead | 18 / 1.6 | Roboto 400 | Intro paragraph |
-| Body | 16 / 1.6 | Roboto 400 | Everything else |
-| Small | 14 / 1.5 | Roboto 400 | Captions, meta |
-| Eyebrow | 12 / 1.4 | Chakra Petch 600, `.16em`, uppercase | Kickers, labels |
+| Body L | 16 / 1.6 | Roboto 400 | Long-form reading: articles, handouts, pages read top to bottom. 66 characters a line. |
+| Body | 14 / 1.6 | Roboto 400 | Everything else: UI, cards, short text |
+| Small | 12 / 1.5 | Roboto 400 | Captions, meta |
+| Eyebrow | 11 / 1.4 | Chakra Petch 600, `.16em`, uppercase | Kickers, labels |
 | Mono | 13 / 1.5 | Mono, tabular | Data, figures |
 
 **Mono is the future-tense face.** Anything measured, versioned, timed or dated goes
@@ -226,6 +227,11 @@ only: never in the logo, never in body copy, never in an eyebrow, never in data.
 still read at arm's length; if someone has to work out the word, redraw it — the joke is
 not worth the name. And it is always *drawn*: a substitution that looks dropped in from a
 clip-art library reads as a mistake and takes the rest of the piece down with it.
+
+**Body or Body L?** Body (14) is the default — interfaces, cards, short text. Anything read
+for more than a few lines — an article, a handout, a web page — is Body L (16), kept to
+about 66 characters a line (`.bw-prose`). Both need 4.5:1 contrast; neither counts as
+large text.
 
 Minimums: slide body ≥ 24px at 1920×1080, print body ≥ 11pt, mobile hit targets ≥ 44px.
 
@@ -634,6 +640,7 @@ Who decides what, how a rule changes, and what changed.
 
 ### Changelog
 
+- **v2.5 · 2026-11-30** — Type scale rebased on 14px body (major third, ×1.25): Body 16 → 14, new Body L 16 for long-form, Small 14 → 12, Eyebrow 12 → 11, Display L 40 → 36, H1 30 → 28. The playbook’s own text follows it.
 - **v2.4 · 2026-11-30** — New sections redrawn as readable layouts. Phone layout for the whole playbook. Sidebar follows you as you scroll. Studio preview fits the screen in every format, and the PNG matches the preview for long names.
 - **v2.3 · 2026-11-30** — Print values added to §03: closest Pantone (spot) and CMYK (process) for every brand colour, with a proof-before-first-order rule.
 - **v2.2 · 2026-11-30** — Added §06 *FIRST* & sponsor marks, §10 Photos & video, §12 Writing & word list, §13 Social accounts, §14 Accessibility and §21 Ownership & changes. Five checks added to §23. Hashtags capitalised for screen readers. Sections renumbered.
