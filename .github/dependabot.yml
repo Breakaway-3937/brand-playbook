@@ -1,0 +1,16 @@
+# Dependabot: weekly pull requests that bump pinned versions, one PR per
+# ecosystem. Security fixes still arrive as soon as an advisory is published
+# (switched on in repo Settings → Code security).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      tooling: { patterns: ["*"] }

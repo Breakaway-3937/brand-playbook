@@ -1,0 +1,7 @@
+# gitleaks config for brand-playbook (used by .github/workflows/security.yml).
+# This repo is public: anything secret-shaped that lands in any commit, on any
+# branch, fails CI. Default rules; add an allowlist entry only with a comment
+# saying why the value is not a secret.
+
+[extend]
+useDefault = true

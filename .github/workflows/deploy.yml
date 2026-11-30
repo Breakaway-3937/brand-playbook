@@ -1,0 +1,66 @@
+name: Deploy
+
+# The site deploys itself when it changes on main. Cloudflare serves it from its
+# edge (Workers static assets): nothing runs in the house, and the home Forgejo
+# mirror picks up every commit within the hour as the off-GitHub copy.
+#
+# Order: checks → deploy → smoke test against the live URL. If the smoke test
+# fails the run goes red; roll back with `npx wrangler rollback` (or revert the
+# commit and let this run again).
+#
+# Needs one secret in the "production" environment: CLOUDFLARE_API_TOKEN
+# (the "Edit Cloudflare Workers" template, scoped to this account and
+# bh-stack.com). The environment is limited to the main branch, so no other
+# branch or pull request can read it. See README.md → "First-time setup".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "wrangler.jsonc"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - ".htmlvalidate.json"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two deploys at once; a newer push waits for the running one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://brand.bh-stack.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false   # deploys with CLOUDFLARE_API_TOKEN; never pushes to git
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (exact versions from the lockfile)
+        run: npm ci
+
+      - name: HTML and links
+        run: npm run check
+
+      - name: Deploy
+        run: npx wrangler deploy --message "${GITHUB_SHA::7} ${GITHUB_ACTOR}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Smoke test
+        run: npm run smoke -- https://brand.bh-stack.com

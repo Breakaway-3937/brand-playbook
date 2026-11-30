@@ -1,0 +1,36 @@
+# Response headers for every file Cloudflare serves (Workers static assets).
+# This file is read at deploy time and is never served itself.
+#
+# The Content-Security-Policy is strict because the site has no inline styles or
+# scripts: everything loads from this origin. blob: is for the layout studio
+# (uploaded photo preview and the PNG download). If a change adds an inline
+# <script> or style="", the browser will block it; move it into css/ or js/.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Pages and text files: always revalidate, so a deploy shows up immediately.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/breakaway.css
+  Cache-Control: public, max-age=0, must-revalidate
+/breakaway.md
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: text/markdown; charset=utf-8
+
+# Site CSS/JS: an hour in browsers (file names are not hashed).
+/css/*
+  Cache-Control: public, max-age=3600
+/js/*
+  Cache-Control: public, max-age=3600
+
+# Fonts and images never change in place: give a changed file a new name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

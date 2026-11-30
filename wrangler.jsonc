@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // A Worker with static assets and no script: Cloudflare serves public/ from its
+  // edge, so the site never depends on the house being up.
+  "name": "brand-playbook",
+  // Same account as pit-sync-hub and nexus-relay. Not a secret; the API token is.
+  "account_id": "41c3e7774d59d7355f3bc75d6d5471e3",
+  "compatibility_date": "2026-11-01",
+
+  "assets": {
+    "directory": "./public",
+    // /missing-page → 404 (no single-page-app fallback; every page is a real file).
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // Cloudflare creates the DNS record and certificate. Deploy FAILS if a DNS
+  // record with this name already exists, so delete any old one first.
+  "routes": [{ "pattern": "brand.bh-stack.com", "custom_domain": true }],
+
+  // The workers.dev URL stays on as a fallback while the domain is checked.
+  "workers_dev": true,
+  "preview_urls": true
+}
