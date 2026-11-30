@@ -1,6 +1,6 @@
 /* ==========================================================================
    Breakaway 3937 — brand CSS library
-   v2.2 · 2026 season · drop-in stylesheet for team sites, tools and apps.
+   v2.3 · 2026 season · drop-in stylesheet for team sites, tools and apps.
    Usage:  <link rel="stylesheet" href="breakaway.css">
    Fonts:  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
    Every value here is the same value printed in the Brand Playbook.
@@ -10,6 +10,7 @@
 :root {
   /* brand */
   --bw-red:#BA141A;
+  /* print: Pantone 7620 C · CMYK 5/93/95/15 — see playbook §03 */
   --bw-red-hover:#A21117;
   --bw-ember:#8E1519;
   --bw-graphite:#59595B;

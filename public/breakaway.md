@@ -1,6 +1,6 @@
 # Breakaway 3937 — Brand System
 
-Machine-readable extract of the Brand Playbook, v2.2 · 2026 season.
+Machine-readable extract of the Brand Playbook, v2.3 · 2026 season.
 Same values as `breakaway.css` and the playbook page. Paste into a README,
 a design doc, a Notion page, or an AI prompt when you need the system as text.
 
@@ -49,6 +49,26 @@ as decoration.
 | Graphite | `#59595B` | `--bw-graphite` | Brand grey. Secondary chart series, secondary fields. |
 | Carbon | `#181416` | `--bw-carbon` | Body text and dark grounds. Our black. |
 | White | `#FFFFFF` | `--bw-white` | The ground. Carries the layout. |
+
+### Print values — locked once proofed
+
+Each Pantone is the closest coated match to the screen colour, measured (ΔE2000
+2.2–5.0); the alternative is the second-closest. The first order of any colour is
+proofed: the printer shows a swatch next to the screen value, a mentor picks the closer
+Pantone, and the winner is written here.
+
+| Colour | HEX | RGB | Pantone (spot) | CMYK (process) | Use in print |
+|---|---|---|---|---|---|
+| Breakaway Red | `#BA141A` | 186 · 20 · 26 | **7620 C** (or 7621 C) | 5 · 93 · 95 · 15 | Spot for apparel, banners, stickers. Proof it against #BA141A before the first order. |
+| Ember | `#8E1519` | 142 · 21 · 25 | **7622 C** (or 7623 C) | 11 · 93 · 92 · 33 | Rules and dividers only, as on screen. |
+| Graphite | `#59595B` | 89 · 89 · 91 | **Cool Gray 11 C** (or 425 C) | 70 · 62 · 55 · 11 | Secondary print fields. |
+| Carbon | `#181416` | 24 · 20 · 22 | **Neutral Black C** (or 419 C) | 60 · 60 · 50 · 100 | Rich black for large areas. Text and fine lines: K100 only. |
+| Field Green | `#17753F` | 23 · 117 · 63 | **356 C** (or 349 C) | 82 · 15 · 88 · 23 | Outreach and success pieces only. |
+| White | `#FFFFFF` | 255 · 255 · 255 | — | 0 · 0 · 0 · 0 | Paper or garment. On dark fabric, white ink with an underbase. |
+
+Send **Pantone** for screen-printed apparel, vinyl, stickers and one- or two-colour
+jobs; **CMYK** for full-colour printing (flyers, handouts, digital banners);
+**HEX/RGB** for screens. Total ink under 300%.
 
 ### Grounds by surface — locked
 
@@ -614,6 +634,7 @@ Who decides what, how a rule changes, and what changed.
 
 ### Changelog
 
+- **v2.3 · 2026-11-30** — Print values added to §03: closest Pantone (spot) and CMYK (process) for every brand colour, with a proof-before-first-order rule.
 - **v2.2 · 2026-11-30** — Added §06 *FIRST* & sponsor marks, §10 Photos & video, §12 Writing & word list, §13 Social accounts, §14 Accessibility and §21 Ownership & changes. Five checks added to §23. Hashtags capitalised for screen readers. Sections renumbered.
 - **v2.1 · 2026 season** — The playbook before this log began: layout studio, code library and checklist.
 

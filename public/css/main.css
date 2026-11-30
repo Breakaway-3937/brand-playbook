@@ -709,3 +709,10 @@ input, button, textarea { font: inherit; }
 .rule-row__term--mono { font-family: ui-monospace, monospace; font-weight: 400; font-size: 13px; }
 .rule-row__text { font-size: 14.5px; line-height: 1.65; color: var(--n600); }
 .legal { margin: 0; font-size: 12px; line-height: 1.6; color: var(--n500); max-width: 760px; }
+.spec-scroll { overflow-x: auto; }
+.spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; color: var(--n600); }
+.spec-table th, .spec-table td { text-align: left; vertical-align: baseline; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--n200); }
+.spec-table thead th { font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--n500); border-bottom: 2px solid var(--carbon); }
+.spec-table tbody th { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 14.5px; color: var(--carbon); white-space: nowrap; }
+.spec-table td.mono { white-space: nowrap; }
+.spec-alt { color: var(--n500); font-size: 12.5px; }
