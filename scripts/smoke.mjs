@@ -5,7 +5,7 @@ const base = (process.argv[2] || process.env.SITE_URL || '').replace(/\/$/, '');
 if (!base) { console.error('usage: node scripts/smoke.mjs <site url>'); process.exit(2); }
 
 const checks = [
-  { path: '/', type: 'text/html', body: 'Brand Playbook', csp: true },
+  { path: '/', type: 'text/html', body: 'Brand Playbook', csp: true, stamped: true },
   { path: '/css/main.css', type: 'text/css', body: '.section-head' },
   { path: '/js/main.js', type: 'javascript', body: 'render()' },
   { path: '/css/fonts.css', type: 'text/css', body: '@font-face' },
@@ -27,7 +27,9 @@ async function run(c) {
   const type = res.headers.get('content-type') || '';
   if (c.type && !type.includes(c.type)) return `${c.path}: content-type "${type}", expected ${c.type}`;
   if (c.csp && !(res.headers.get('content-security-policy') || '').includes("script-src 'self'")) return `${c.path}: Content-Security-Policy header missing`;
-  if (c.body && !(await res.text()).includes(c.body)) return `${c.path}: body does not contain "${c.body}"`;
+  const text = (c.body || c.stamped) ? await res.text() : '';
+  if (c.body && !text.includes(c.body)) return `${c.path}: body does not contain "${c.body}"`;
+  if (c.stamped && !/css\/main\.css\?v=[0-9a-f]{10}/.test(text)) return `${c.path}: stylesheet link is not version-stamped`;
   return null;
 }
 
