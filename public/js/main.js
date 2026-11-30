@@ -97,6 +97,7 @@
     format: 'tall',
     baseOnly: false,
     exporting: false,
+    crowded: false,
     checks: {},
     copied: {}
   };
@@ -215,6 +216,17 @@
     x.restore();
   }
 
+  // Greedy word wrap for canvas text; a single over-long word gets its own line.
+  function wrapLines(x, text, maxW) {
+    const lines = []; let line = '';
+    for (const w of String(text).split(' ')) {
+      const t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else { line = t; }
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [''];
+  }
+
   async function download() {
     const s = state;
     const F = FORMATS[s.format];
@@ -262,13 +274,7 @@
       // headline, wrapped bottom-up
       x.font = '600 ' + Math.round(F.w * 0.05) + 'px "Chakra Petch", sans-serif';
       x.fillStyle = ink;
-      const words = String(field('headline')).split(' ');
-      const maxW = F.w - pad * 2; const lines = []; let line = '';
-      for (const w of words) {
-        const t = line ? line + ' ' + w : w;
-        if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else { line = t; }
-      }
-      if (line) lines.push(line);
+      const lines = wrapLines(x, field('headline'), F.w - pad * 2);
       for (let i = lines.length - 1; i >= 0; i--) { x.fillText(lines[i], pad, y); y -= Math.round(F.w * 0.062); }
       y -= Math.round(F.w * 0.02);
     }
@@ -304,13 +310,19 @@
       const heroPx = Math.round(F.w * (s.content === 'sponsor' ? 0.085 : 0.155));
       x.font = '700 ' + heroPx + 'px "Chakra Petch", sans-serif';
       x.fillStyle = s.reds.hero ? focal : ink;
-      x.fillText(String(field('hero')), pad, y);
-      const heroTop = y - Math.round(heroPx * 0.74);
+      // Wrapped bottom-up at line-height 1, exactly as the preview wraps it.
+      const heroLines = wrapLines(x, field('hero'), F.w - pad * 2);
+      heroLines.slice().reverse().forEach((l, i) => x.fillText(l, pad, y - i * heroPx));
+      const heroTop = y - (heroLines.length - 1) * heroPx - Math.round(heroPx * 0.74);
       if (s.device === 'frame') drawFrame(heroTop - Math.round(F.w * 0.03) - traceDrop, blockBottom);
-      x.font = '600 ' + Math.round(F.w * 0.028) + 'px "Chakra Petch", sans-serif';
+      const kickerPx = Math.round(F.w * 0.028);
+      x.font = '600 ' + kickerPx + 'px "Chakra Petch", sans-serif';
+      if ('letterSpacing' in x) x.letterSpacing = Math.round(kickerPx * 0.16) + 'px';   // the preview's .16em
       x.fillStyle = s.reds.kicker ? focal : muted;
       x.textBaseline = 'top';
-      x.fillText(String(field('kicker')).toUpperCase(), pad, eyebrowY);
+      wrapLines(x, String(field('kicker')).toUpperCase(), F.w - pad * 2)
+        .forEach((l, i) => x.fillText(l, pad, eyebrowY + i * Math.round(kickerPx * 1.3)));
+      if ('letterSpacing' in x) x.letterSpacing = '0px';
     } else if (s.device === 'frame') {
       drawFrame(y - Math.round(F.w * 0.03) - traceDrop, F.h - padY);
     }
@@ -340,8 +352,6 @@
 
     ok(P.verdict);
 
-    if (s.device === 'trace') ok('One Trace: 45° in, one bend, circle past the headline. It has a focal element to lead to.');
-    else ok('No accent device. Rounded alone is always allowed.');
 
     if (s.content === 'sponsor' && s.device === 'trace') bad('A Lead points at one sponsor, which ranks them. §08: on a thank-you use Trace · Frame around the whole block, or no Trace at all.');
     if (s.photoMode !== 'none' && !hasPhoto) warn('Photo mode is on but no image is loaded — upload one, or set the photo back to None.');
@@ -352,6 +362,7 @@
     if (s.device === 'trace') ok('Trace · Lead: 45° entry, one mitered bend, circle landing on the ' + (s.content === 'match' ? 'score' : s.content === 'sponsor' ? 'thank-you' : 'headline') + '.');
     if (s.device === 'frame') ok('Trace · Frame: the rail rides the top edge of the copy block, no terminal circle — right when the block is the message.');
     if (s.device === 'none') ok('No Trace. Rounded boxes alone is always a legal answer (§08).');
+    if (s.crowded && !s.baseOnly) bad('The words run into each other at this size. Shorten the headline or the eyebrow, or pick a taller format — the PNG would look the same.');
     if (s.format === 'print') ok('8.5 × 11 at 300 dpi. Keep everything inside the dashed 0.25in margin, and check body copy is 11pt or larger once printed.');
     ok('One message on the graphic — ' + (s.content === 'match' ? 'the score.' : s.content === 'sponsor' ? 'the thank-you.' : 'the subsystem.'));
     return out;
@@ -443,6 +454,35 @@
   const treeResult = document.querySelector('.tree-result');
   const checkHead = document.querySelector('.check-head');
 
+  // Keep the active sidebar entry visible: the sidebar scrolls vertically on
+  // desktop and the link row scrolls sideways on phones.
+  const navEl = document.querySelector('.nav-1');
+  const navRow = document.querySelector('.nav-6');
+  let lastActive = null;
+  function revealNavLink(link) {
+    if (!link) return;
+    const sideways = getComputedStyle(navRow).overflowX === 'auto';
+    const box = sideways ? navRow : navEl;
+    const b = box.getBoundingClientRect(), r = link.getBoundingClientRect();
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (sideways) {
+      if (r.left < b.left || r.right > b.right) box.scrollBy({ left: r.left - b.left - b.width / 3, behavior });
+    } else if (r.top < b.top + 8 || r.bottom > b.bottom - 8) {
+      box.scrollBy({ top: r.top - b.top - b.height / 3, behavior });
+    }
+  }
+
+  // After the preview lays out: does the top text run into the bottom block?
+  function checkFit() {
+    const vis = el => el && !el.hidden && el.getClientRects().length;
+    const top = ['.pv-kicker', '.pv-panel'].map(q => preview.querySelector(q)).filter(vis)
+      .reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), -Infinity);
+    const bottomEls = ['.pv-bottom', '.pv-frame'].map(q => preview.querySelector(q)).filter(vis);
+    const bottom = bottomEls.reduce((m, el) => Math.min(m, el.getBoundingClientRect().top), Infinity);
+    const crowded = top > -Infinity && bottom < Infinity && bottom < top + 4;
+    if (crowded !== state.crowded) setState({ crowded });
+  }
+
   const setOn = (el, on) => { el.classList.toggle('is-on', on); el.setAttribute('aria-pressed', String(on)); };
 
   function render() {
@@ -473,6 +513,7 @@
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    if (s.active !== lastActive) { lastActive = s.active; revealNavLink(document.querySelector('.nav-link.is-active')); }
 
     // decision tree
     treeResult.dataset.tone = v.tree ? v.tree.tone : 'none';
@@ -498,6 +539,7 @@
       if (s.photoSrc) { if (img.getAttribute('src') !== s.photoSrc) img.src = s.photoSrc; } else img.removeAttribute('src');
     });
 
+    requestAnimationFrame(checkFit);
     verdictBox.dataset.level = v.level;
     verdictList.replaceChildren(...v.verdicts.map(item => {
       const row = document.createElement('div');
@@ -567,16 +609,21 @@
 
   document.getElementById('photo-input').addEventListener('change', e => onPhoto(e.target.files && e.target.files[0]));
 
-  // Highlight the sidebar entry for the section in view.
-  if ('IntersectionObserver' in window) {
-    const visible = {};
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { visible[en.target.id] = en.isIntersecting; });
-      const hit = NAV_IDS.find(id => visible[id]);
-      if (hit && hit !== state.active) setState({ active: hit });
-    }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
-    NAV_IDS.map(id => document.getElementById(id)).filter(Boolean).forEach(el => io.observe(el));
+  // Highlight the sidebar entry for the section in view: the last section whose
+  // top has passed a line 30% down the window. Works under the phone top bar too.
+  const navSections = NAV_IDS.map(id => document.getElementById(id)).filter(Boolean);
+  let navTick = false;
+  function syncActive() {
+    navTick = false;
+    const line = innerHeight * 0.3;
+    let hit = navSections[0];
+    for (const el of navSections) { if (el.getBoundingClientRect().top <= line) hit = el; else break; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) hit = navSections[navSections.length - 1];
+    if (hit && hit.id !== state.active) setState({ active: hit.id });
   }
+  addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(syncActive); } }, { passive: true });
+  addEventListener('resize', syncActive);
+  syncActive();
 
   render();
   loadDocs();
