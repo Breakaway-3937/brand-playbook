@@ -13,11 +13,18 @@ name: Security checks
 #   dependency-review   pull requests only: blocks a PR adding a vulnerable dependency.
 #   scorecard      OpenSSF Scorecard (default branch, weekly).
 #
+# CodeQL, zizmor and secrets are required checks on main, so a PR cannot merge
+# before they finish.
+#
 # A false positive in the secret scan goes in .gitleaks.toml, narrowly, with a
 # comment saying why it isn't a secret.
 
+# Branch pushes are covered by the pull_request run (and by GitHub's secret
+# push protection); scanning them separately raced merges and failed uploads
+# once the branch was deleted.
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "23 9 * * 1"   # Mondays 09:23 UTC
