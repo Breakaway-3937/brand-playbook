@@ -27,11 +27,13 @@
   Cache-Control: public, max-age=0, must-revalidate
   Content-Type: text/markdown; charset=utf-8
 
-# Site CSS/JS: an hour in browsers (file names are not hashed).
+# Site CSS/JS: always revalidate (cheap — unchanged files answer 304). The
+# deploy also stamps their links with a content hash (scripts/stamp.mjs), so a
+# new deploy can never run with a stale stylesheet or script.
 /css/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 /js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Fonts and images never change in place: give a changed file a new name.
 /assets/*

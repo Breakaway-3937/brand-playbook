@@ -48,6 +48,8 @@ Rules the checks and headers enforce:
 
 * **No inline `<script>` or `style="…"`.** The Content-Security-Policy blocks them.
   Styles go in `css/main.css`, behaviour in `js/main.js`.
+* **CSS and JS links are version-stamped at deploy** (`scripts/stamp.mjs`), so browsers
+  never mix a new page with an old stylesheet. Don't hand-edit the `?v=` stamps.
 * **Files under `public/assets/` are cached for a year.** To change an image or
   font, give it a new file name and update the reference.
 * Brand values (colors, sizes, rules) are **Locked** in the playbook itself:

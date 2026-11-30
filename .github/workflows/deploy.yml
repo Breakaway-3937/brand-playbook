@@ -57,6 +57,9 @@ jobs:
       - name: HTML and links
         run: npm run check
 
+      - name: Stamp asset versions (cache-busting)
+        run: node scripts/stamp.mjs public
+
       - name: Deploy
         run: npx wrangler deploy --message "${GITHUB_SHA::7} ${GITHUB_ACTOR}"
         env:
