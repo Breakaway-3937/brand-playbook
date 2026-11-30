@@ -34,6 +34,7 @@ It is plain HTML/CSS/JS with no build step; `public/` is exactly what is served.
 | `wrangler.jsonc` | Cloudflare config: Worker name, account, custom domain |
 | `scripts/` | link checker and post-deploy smoke test |
 | `.github/workflows/` | `ci.yml`, `deploy.yml`, `security.yml` |
+| `LICENSE`, `NOTICE`, `BRAND-LICENSE.md`, `THIRD_PARTY_NOTICES.md` | licensing — see below |
 
 ## Working on it
 
@@ -91,3 +92,18 @@ npx wrangler rollback            # back to the previous version
    test against https://brand.bh-stack.com; green means live.
 8. **Home mirror.** Check the Forgejo mirror lists `brand-playbook` after its
    next hourly run. If the mirror was set up repo-by-repo, add it there.
+
+## License
+
+Two licenses, on purpose:
+
+* **Software** — `public/js/`, `scripts/`, `.github/` and the config files — is
+  [Apache-2.0](LICENSE). See [`NOTICE`](NOTICE) for exactly which files.
+* **Brand Material** — the Breakaway name, logos, design system, the playbook page,
+  styles, `breakaway.css`, `breakaway.md`, images and all written content — is
+  **all rights reserved**. See [`BRAND-LICENSE.md`](BRAND-LICENSE.md).
+* **Fonts** — Chakra Petch and Roboto, under the SIL Open Font License 1.1. See
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+*FIRST*®, the *FIRST*® logo and *FIRST*® Robotics Competition are trademarks of For
+Inspiration and Recognition of Science and Technology (*FIRST*).

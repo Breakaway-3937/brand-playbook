@@ -26,7 +26,7 @@
 
   const CHECK_TOTAL = document.querySelectorAll('[data-check]').length;
 
-  const NAV_IDS = ['how', 'principles', 'color', 'type', 'logo', 'rounded', 'devices', 'studio', 'captions', 'canva', 'graphics', 'ui', 'data', 'dodont', 'tokens', 'faq', 'check'];
+  const NAV_IDS = ['how', 'principles', 'color', 'type', 'logo', 'partners', 'rounded', 'devices', 'studio', 'photos', 'captions', 'writing', 'social', 'access', 'canva', 'graphics', 'ui', 'data', 'dodont', 'tokens', 'owners', 'faq', 'check'];
 
   const CSS_TABS = ['Tokens', 'Base & type', 'Layout & grounds', 'Components', 'Utilities & print'];
   const CSS_GROUPS = [[1], [2, 3], [4, 5], [6, 7, 8, 9, 10, 11, 12], [13, 14]];
@@ -76,8 +76,8 @@
     }
   };
 
-  const CAPTION_TEXT = 'Final: Breakaway 142, Rock City 98.\nNext: Saturday, 11:20.\n\n#Breakaway #FRC3937 #omgrobots #FIRSTrobotics';
-  const TAGS_TEXT = '#Breakaway #FRC3937 #omgrobots #FIRSTrobotics';
+  const CAPTION_TEXT = 'Final: Breakaway 142, Rock City 98.\nNext: Saturday, 11:20.\n\n#Breakaway #FRC3937 #OMGRobots #FIRSTRobotics';
+  const TAGS_TEXT = '#Breakaway #FRC3937 #OMGRobots #FIRSTRobotics';
 
   // ---------------------------------------------------------------- state
   const state = {
@@ -115,7 +115,7 @@
     setState({ [key]: value });
   }
 
-  // ---------------------------------------------------------------- library files (§15)
+  // ---------------------------------------------------------------- library files (§20)
   function docSections() {
     const isMd = state.fmt === 'md';
     const text = state.docs[state.fmt];
@@ -124,7 +124,7 @@
       const heads = [...text.matchAll(/^## (.+)$/gm)];
       if (!heads.length) return null;
       return heads.map((h, k) => ({
-        label: h[1].trim(),
+        label: h[1].replace(/\*/g, '').trim(),   // headings may hold *emphasis*
         text: text.slice(h.index, k + 1 < heads.length ? heads[k + 1].index : text.length).trimEnd()
       }));
     }
@@ -343,15 +343,15 @@
     if (s.device === 'trace') ok('One Trace: 45° in, one bend, circle past the headline. It has a focal element to lead to.');
     else ok('No accent device. Rounded alone is always allowed.');
 
-    if (s.content === 'sponsor' && s.device === 'trace') bad('A Lead points at one sponsor, which ranks them. §07: on a thank-you use Trace · Frame around the whole block, or no Trace at all.');
+    if (s.content === 'sponsor' && s.device === 'trace') bad('A Lead points at one sponsor, which ranks them. §08: on a thank-you use Trace · Frame around the whole block, or no Trace at all.');
     if (s.photoMode !== 'none' && !hasPhoto) warn('Photo mode is on but no image is loaded — upload one, or set the photo back to None.');
-    else if (hasPhoto && s.photoMode === 'bleed' && hasTrace) bad('A full-bleed photo and a Trace compete for the same job. §07: when the photo carries the frame, Rounded only — drop the Trace or drop the bleed.');
+    else if (hasPhoto && s.photoMode === 'bleed' && hasTrace) bad('A full-bleed photo and a Trace compete for the same job. §08: when the photo carries the frame, Rounded only — drop the Trace or drop the bleed.');
     else if (hasPhoto && s.photoMode === 'bleed') ok('Full-bleed photo behind a scrim, so the type sits on flat tone and stays readable.');
-    else if (hasPhoto && s.photoMode === 'panel') ok('Photo in a 12px Rounded panel — the media radius from §06, with the copy on solid ground below it.');
+    else if (hasPhoto && s.photoMode === 'panel') ok('Photo in a 12px Rounded panel — the media radius from §07, with the copy on solid ground below it.');
     if (hasPhoto) ok('Crop is set by hand: ' + s.focusX + '% across, ' + s.focusY + '% down, ' + s.zoom + '% zoom — the export uses these exact values.');
     if (s.device === 'trace') ok('Trace · Lead: 45° entry, one mitered bend, circle landing on the ' + (s.content === 'match' ? 'score' : s.content === 'sponsor' ? 'thank-you' : 'headline') + '.');
     if (s.device === 'frame') ok('Trace · Frame: the rail rides the top edge of the copy block, no terminal circle — right when the block is the message.');
-    if (s.device === 'none') ok('No Trace. Rounded boxes alone is always a legal answer (§07).');
+    if (s.device === 'none') ok('No Trace. Rounded boxes alone is always a legal answer (§08).');
     if (s.format === 'print') ok('8.5 × 11 at 300 dpi. Keep everything inside the dashed 0.25in margin, and check body copy is 11pt or larger once printed.');
     ok('One message on the graphic — ' + (s.content === 'match' ? 'the score.' : s.content === 'sponsor' ? 'the thank-you.' : 'the subsystem.'));
     return out;
@@ -375,11 +375,11 @@
 
     return {
       P, verdicts: v, level, secs, checkCount, tree,
-      // §07 tree
+      // §08 tree
       treeEyebrow: tree ? tree.eyebrow : 'Ten situations',
       treeTitle: tree ? tree.title : 'Pick a situation above',
       treeBody: tree ? tree.body : 'Rounded is already the shell of whatever you are making. This tells you which accent — if any — goes on top of it. Your pick stays highlighted in red.',
-      // §08 studio
+      // §09 studio
       formatNote: FORMATS[s.format].note,
       formatLabel: FORMATS[s.format].label,
       recipeNote: r.note,
@@ -390,7 +390,7 @@
       photoNote: s.photoMode === 'none'
         ? 'No photo — the ground carries the graphic. Right for scores, stats and thank-yous.'
         : (s.photoMode === 'bleed'
-          ? 'Full bleed: the photo fills the frame behind a scrim so type stays readable. §07 — when a photo carries the frame, no accent device.'
+          ? 'Full bleed: the photo fills the frame behind a scrim so type stays readable. §08 — when a photo carries the frame, no accent device.'
           : 'Photo panel: a 12px Rounded crop across the top, copy on solid ground below. The safest way to mix a photo with a score.'),
       focusReadout: s.focusX + '% · ' + s.focusY + '% · ' + s.zoom + '%',
       deviceNote: s.device === 'trace'
@@ -416,18 +416,18 @@
       showFrame: s.device === 'frame',
       fKicker: field('kicker'), fHero: field('hero'), fHeadline: field('headline'),
       tagText: r.tag,
-      // §09 + §15 copy buttons
+      // §11 + §20 copy buttons
       'copy:caption': s.copied.caption ? 'Copied' : 'Copy caption',
       'copy:tags': s.copied.tags ? 'Copied' : 'Copy hashtags',
       copySectionLabel: s.copied.docSection ? 'Copied this section' : 'Copy this section',
       copyAllLabel: s.copied.docAll ? 'Copied the file' : 'Copy the whole file',
-      // §15 viewer
+      // §20 viewer
       fmtNote: isMd ? 'Markdown spec — paste into a README, a doc, or an AI prompt.' : 'Stylesheet — link it and the brand is applied.',
       docHref: file,
       dlLabel: 'Download ' + file,
       docMeta: docText ? docText.split('\n').length + ' lines · ' + Math.max(1, Math.round(docText.length / 1024)) + ' KB · ' + file : file,
       docShown: secs ? secs[Math.min(s.docTab, secs.length - 1)].text : (docText || DOC_FALLBACK(file)),
-      // §17 checklist
+      // §23 checklist
       checkMsg: checkCount === CHECK_TOTAL
         ? 'Clear on all ' + CHECK_TOTAL + ' — publish it.'
         : (checkCount === 0 ? 'Walk the list before anything leaves the team.' : 'Keep going — ' + (CHECK_TOTAL - checkCount) + ' left to confirm.')
@@ -508,7 +508,7 @@
       return row;
     }));
 
-    // §15 tabs
+    // §20 tabs
     const labels = v.secs ? v.secs.map(x => x.label) : (s.fmt === 'md' ? ['Markdown'] : CSS_TABS);
     const tabIdx = Math.min(s.docTab, labels.length - 1);
     const sig = labels.join('|');
@@ -522,7 +522,7 @@
     }
     docTabs.querySelectorAll('.doc-tab').forEach((b, i) => setOn(b, i === tabIdx));
 
-    // §17 checklist
+    // §23 checklist
     $$('[data-check]').forEach(box => {
       const on = !!s.checks[box.dataset.check];
       box.checked = on;

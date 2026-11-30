@@ -1,6 +1,6 @@
 # Breakaway 3937 — Brand System
 
-Machine-readable extract of the Brand Playbook, v2.1 · 2026 season.
+Machine-readable extract of the Brand Playbook, v2.2 · 2026 season.
 Same values as `breakaway.css` and the playbook page. Paste into a README,
 a design doc, a Notion page, or an AI prompt when you need the system as text.
 
@@ -431,8 +431,191 @@ by a second line.
 
 ### Hashtags
 
-`#Breakaway #FRC3937 #omgrobots #FIRSTrobotics` — every post, at the end, never in
+`#Breakaway #FRC3937 #OMGRobots #FIRSTRobotics` — every post, at the end, never in
 the middle of a sentence, never more than these four.
+
+## *FIRST*® & sponsor marks
+
+Two kinds of mark sit next to ours and neither belongs to us. The marks of *FIRST* follow the rules of *FIRST* — “strictly enforced”, in their words. A sponsor's logo follows the sponsor's. Our own logo still goes through Tao (§05).
+
+> **Their file, their rules, unaltered.** *FIRST* logos come from [firstinspires.org/brand](https://www.firstinspires.org/brand). A sponsor's logo comes from the sponsor — their brand page, or the file they send us. Never from an image search, a screenshot, or last season's banner. If you can't get the official file, type the name in Roboto instead of improvising a logo.
+
+### Writing *FIRST*
+
+| | |
+|---|---|
+| **Always** | *FIRST* in capitals and italics, every time. Add ® after the first *FIRST* in a headline and the first in body text: *FIRST*® Robotics Competition. |
+| **Never** | Possessive or plural — not “*FIRST*’s”, not “*FIRST*s”. Write “the mission of *FIRST*”, “*FIRST* teams”. Never bold *FIRST* on its own; only when the whole line is bold. |
+| **The program** | *FIRST*® Robotics Competition in full the first time in a piece. After that, FRC is fine. |
+| **Their terms** | Gracious Professionalism® and Coopertition® are *FIRST* trademarks: capitalised as shown, ® on first use. |
+| **No italics?** | Bios, hashtags and alt text can’t italicise. Plain capitals there: FIRST. |
+
+### *FIRST* logos
+
+**Using them.** Only on material about our *FIRST* team and season — posts, shirts, giveaways, videos, the website — and only with our team name or number on the same piece. Full-colour version first; the one-colour versions in black or white only.
+
+**Space & size.** Clear space on every side equal to the “F” in the *FIRST* wordmark. The FRC logo at least 60px / 0.5in tall; the *FIRST* horizontal logo at least 30px / 0.25in. Smaller than that, type *FIRST*® Robotics Competition in Roboto Bold Italic instead.
+
+**Never.** Recolour it — their red is #ED1C24, ours is #BA141A, and the two never touch. Lock it up with our logo. Animate, crop, rotate, outline or add to it. Put it on a busy photo. Use *FIRST* marks on anything we sell without checking the *FIRST* trademark policy first.
+
+### Sponsor logos
+
+**The file.** Ask the sponsor, or take it from their own brand page. Use the version they make for the ground you are on — reversed on carbon or red — or set it on a white panel. Never recolour, outline or redraw it to fit our palette.
+
+**Size & order.** Sponsor logos on one graphic share one optical height, unless sponsor levels set tiers — then top tier first, alphabetical within a tier. Partner marks never spend the red budget and never sit beside our one red thing (§03).
+
+**Ask first.** The thank-you post and the sponsor wall are the thanks we agreed to. A shirt, the robot, a banner, a video, a deck for someone else: ask the sponsor first, through the mentor who works with them. The thanks is always in words too (§11).
+
+## Photos & video
+
+The studio covers crop and placement (§09). This covers what goes in the frame, and what never does.
+
+> **Safety glasses on. Permission on file.** Anyone in the shop or the pit wears safety glasses in the photo — no exceptions, no “they had just taken them off”. Nobody under 18 is posted unless the team has their photo permission. If either is in doubt, pick another photo or ask a mentor.
+
+### What we shoot
+
+**The robot.** Eye level or a little below, straight-on or three-quarter, on a plain ground. One subsystem per photo for a Step post, sharp where the caption’s number lives.
+
+**People.** Hands on the work, eyes on the task. Real moments over posed ones; save the line-up for the team photo. Students are named only as §12 allows.
+
+**Never in frame.** Anyone without safety glasses in the shop or pit. Another team’s students as the subject without that team’s okay. Screens, whiteboards or paperwork with private details. Anything that shows where students are right now.
+
+### Credit & honesty
+
+| | |
+|---|---|
+| **Not ours** | Photos from *FIRST*, event photographers, other teams or parents need the owner’s okay and a credit in the caption: “Photo: Name.” |
+| **Edits** | Crop, exposure and colour are fine. Adding or removing people or parts, or generating an image of the robot or a person, is not. A photo we post is a record, like a number we measured (§11). |
+| **Timing** | Post where we were after we have left it. Live location tags never. |
+
+### Video
+
+**First two seconds.** Open on the thing — the robot moving, the score, the part. No intro card, no logo sting.
+
+**Captions.** Every video with speech has captions: turn on the platform’s auto-captions, then read them and fix names and numbers before posting. On-screen text stays up long enough to read twice.
+
+**Sound & motion.** Music only from the platform’s licensed library. The logo never animates (§05); the Trace draws on, never apart (§08). Nothing flashes more than three times a second.
+
+## Writing & word list
+
+§11 is how a caption sounds. This is the rest: how the tone moves, what we call ourselves and everyone else, and how we write about people.
+
+### Voice stays, tone moves
+
+The voice never changes: flat, specific, measured, warm to people. The tone follows what the reader is feeling.
+
+| | |
+|---|---|
+| **A win** | Stated flat: the score, then what is next. No exclamation marks (§11). |
+| **A loss** | The same format as a win, plus the step: what we fix next. Never blame a referee, a partner or an opponent. |
+| **Elimination** | Thank the alliance by team name and number, then the next date. No post-mortem in public. |
+| **Injury or incident** | Not ours to post. A mentor handles it, and scheduled posts pause (§13). |
+| **Asking for support** | Plain and specific: what it buys, in numbers. No guilt, no urgency we invented. |
+| **For parents** | Logistics first — what, when, where, who to contact. No mystery and no teasers. |
+
+### Our name
+
+| | |
+|---|---|
+| **First mention** | Breakaway, *FIRST*® Robotics Competition Team 3937. |
+| **After that** | Breakaway — or 3937 in results, tables and match lists. |
+| **On graphics** | Breakaway 3937, or the logo, which already carries it (§05). |
+| **Handle** | @breakaway3937, on every platform (§13). |
+| **Never** | BreakAway · Break Away · Breakaways. |
+
+### Everyone else
+
+| | |
+|---|---|
+| **Other teams** | Their name the way they write it, with their number on first mention. |
+| **Sponsors** | Their exact name, spelled and capitalised their way — check their website, not memory. |
+| **Events** | The official event name on first mention, the short name after: Rock City Regional, then Rock City. |
+| ***FIRST*** | See §06. |
+
+### Numbers & time
+
+| | |
+|---|---|
+| **Units** | Always, with a space: 0.9 s, 118 lb, ±0.4 mm. Mono on graphics (§04). |
+| **Times** | As the event schedule prints them, in local time. |
+| **Days** | By name inside the coming week (Saturday), by date beyond it (March 14). |
+
+### Writing about people
+
+| | |
+|---|---|
+| **Students** | First name only, unless they have said yes to their full name. |
+| **Adults we thank** | Mentors, sponsors and volunteers by full name, in full sentences (§11). |
+| **Names** | Spelled their way. Ask; don’t guess. If you need a pronoun, use theirs — when unsure, use their name. |
+| **Everyone** | “Everyone” or “the team”, not “guys”. Age, disability or health only when it is the point and they have agreed. |
+| **Credit** | Name who did the work: “Designed by …”, not “the team designed”. |
+
+## Social accounts
+
+The accounts are team property: run by students, held by mentors.
+
+**Handle & profile.** @breakaway3937 on every platform. The avatar is the badge, white on a red circle — the file comes from Tao (§05). The same bio everywhere: *FIRST*® Robotics Competition Team 3937 · Searcy, Arkansas.
+
+**Logins.** At least two mentors hold every login, in a password manager a mentor controls — never in a group chat, a doc, or one student’s phone. Two-factor on every account. When someone with access leaves, change the password that week.
+
+**Messages.** No private one-to-one conversations between an adult and a student on a team account. Anyone asking where students are, or for photos of them, goes to a mentor, unanswered. See the *FIRST*® Youth Protection Program.
+
+### Posting
+
+| | |
+|---|---|
+| **Two people** | One drafts; a second runs the pre-publish check (§23); then it posts. |
+| **Timing** | Results once the match is official. Places after we have left them. Bad news — ours or the community’s — pauses the whole schedule. |
+| **Never ask** | For likes, follows or shares. The post earns them or it doesn’t. |
+| **Comments** | Reply as the team, in the voice (§12). Never argue. Hide spam and abuse; screenshot anything threatening and send it to a mentor before deleting it. |
+| **Other teams** | Congratulate by name and number. Nothing about another team’s robot, loss or students you would not say to them in the pit — Gracious Professionalism®. |
+
+## Accessibility
+
+A post someone can’t read isn’t on-brand. Contrast is already measured (§03); these rules cover everything else.
+
+> **Every word on a graphic is also in text.** Screen readers can’t read a picture. The score, the date or the thank-you on the graphic goes in the caption or the alt text, word for word.
+
+### The rules
+
+| | |
+|---|---|
+| **Alt text** | Every image. Say what is in it and why it was posted, in one or two sentences: “The four-bar intake, version 4, holding a game piece.” For a chart, the numbers — never just “a chart”. On Instagram it is under Advanced settings → Accessibility. |
+| **Captions** | Every video with speech, checked by hand (§10). |
+| **Hashtags** | A capital at each word — #OMGRobots, not #omgrobots — so screen readers say the words. At the end, never mid-sentence (§11). |
+| **Colour alone** | Never the only signal. A red bar also gets a label; a status also gets a word (§18). |
+| **Links** | Say where they go — “Sponsor packet (PDF)” — never “click here”. |
+| **Emoji** | One at most, at the end. Each one is read aloud by name. |
+| **Acronyms** | Spelled out the first time in a piece: Rock City Regional before RCR. |
+| **Size** | Text above the minimum for where it is going (§16). No fine print on a graphic. |
+
+## Ownership & changes
+
+Who decides what, how a rule changes, and what changed.
+
+### Who decides
+
+| | |
+|---|---|
+| **Logos** | Tao — artwork, files, versions, and any use on anything that leaves the team. Only Tao (§05). |
+| **Colour, type, layout, safety** | A mentor. |
+| **Printed and worn items** | A mentor checks a proof — printed, or the printer’s digital proof — before anything is ordered. Logo placement on it goes to Tao. |
+| **Sponsor logos beyond thanks** | The sponsor, through the mentor who works with them (§06). |
+| ***FIRST* marks on anything sold** | *FIRST* — [marketing@firstinspires.org](mailto:marketing@firstinspires.org); allow five business days. |
+| **Your-call decisions** | Nobody. That is the point (§01). |
+
+### Changing a rule
+
+| | |
+|---|---|
+| **Suggest it** | Open an issue at [github.com/Breakaway-3937/brand-playbook](https://github.com/Breakaway-3937/brand-playbook/issues), or tell a mentor. |
+| **Earn it** | A new rule passes the happy-accident test first (§02), then changes for everyone at once: this page, breakaway.css and breakaway.md together. |
+| **Reuse** | The site’s code is open (Apache-2.0). The name, logos, design and words are the team’s — all rights reserved; see [BRAND-LICENSE.md](https://github.com/Breakaway-3937/brand-playbook/blob/main/BRAND-LICENSE.md). |
+
+### Changelog
+
+- **v2.2 · 2026-11-30** — Added §06 *FIRST* & sponsor marks, §10 Photos & video, §12 Writing & word list, §13 Social accounts, §14 Accessibility and §21 Ownership & changes. Five checks added to §23. Hashtags capitalised for screen readers. Sections renumbered.
+- **v2.1 · 2026 season** — The playbook before this log began: layout studio, code library and checklist.
 
 ## Rules & checks
 
@@ -457,19 +640,24 @@ Before a new idea becomes a rule, it survives three questions:
 Three yeses and it belongs to the team — write it into this file. Any no and it is a
 flaw: fix it, and keep the file.
 
-Pre-publish check (all eleven must clear):
+Pre-publish check (all sixteen must clear):
 
 1. Exactly one red thing on the graphic, and it is the newest thing on it. (§03)
 2. Body text is carbon — no red text on a dark ground. (§03)
 3. Headline in Chakra Petch, sentences in Roboto, measured values in Mono. (§04)
 4. Official logo file, unaltered, with full clear space. (§05)
-5. One radius per element, nothing sharp mixed in. (§06)
-6. One Trace at most — Lead, Frame or Circuit — acting on something nameable. (§07)
-7. One message: a score, or a date, or a thank-you. (§09)
-8. The caption is one of the five patterns, and every number in it was measured. (§09)
-9. Correct size for the graphic, text above the minimum. (§11)
+5. One radius per element, nothing sharp mixed in. (§07)
+6. One Trace at most — Lead, Frame or Circuit — acting on something nameable. (§08)
+7. One message: a score, or a date, or a thank-you. (§11)
+8. The caption is one of the five patterns, and every number in it was measured. (§11)
+9. Correct size for the graphic, text above the minimum. (§16)
 10. Right ground for the surface: white for documents, carbon for objects. (§03)
-11. No minor named or shown without consent. (§09)
+11. No minor named or shown without consent. (§11)
+12. *FIRST* written in capitals and italics, ® on first use; *FIRST* and sponsor logos from their own files, unaltered. (§06)
+13. Everyone in a shop or pit photo is wearing safety glasses. (§10)
+14. Every word on the graphic is also in the caption or alt text. (§14)
+15. Video has captions, read and fixed by hand. (§14)
+16. A second person ran this list, and the post shows nowhere students are right now. (§13)
 
 Logo: artwork is not published in this extract on purpose.
 **Check with Tao for the most up to date logos.** Never source a logo from a slide

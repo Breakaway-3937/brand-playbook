@@ -1,0 +1,28 @@
+Breakaway 3937 Brand Playbook
+Copyright 2026 Breakaway, FIRST(R) Robotics Competition Team 3937
+
+This repository holds two kinds of material under two different licenses.
+
+1. Software — licensed under the Apache License, Version 2.0 (see LICENSE):
+     public/js/                   site behaviour (main.js)
+     scripts/                     build and test scripts
+     .github/                     CI/CD workflows and Dependabot config
+     wrangler.jsonc, package.json, package-lock.json,
+     .gitleaks.toml, .htmlvalidate.json, .gitignore
+
+2. Brand Material — all rights reserved (see BRAND-LICENSE.md):
+     everything else under public/, including index.html, css/, breakaway.css,
+     breakaway.md and assets/img/, and the Breakaway name, logos, badge,
+     wordmark, design system and written content wherever they appear —
+     in this repository or on brand.bh-stack.com.
+
+The Apache License does not grant permission to use the trade names,
+trademarks, service marks or product names of Breakaway (Apache License 2.0,
+Section 6).
+
+Third-party fonts in public/assets/fonts/ are licensed under the SIL Open Font
+License 1.1; see THIRD_PARTY_NOTICES.md.
+
+FIRST(R), the FIRST(R) logo and FIRST(R) Robotics Competition are trademarks of
+For Inspiration and Recognition of Science and Technology (FIRST). This project
+is made by a FIRST team and is not endorsed by FIRST.

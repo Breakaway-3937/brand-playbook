@@ -695,3 +695,17 @@ input, button, textarea { font: inherit; }
 /* The real checkbox stays in the accessibility tree; .check-box draws it. */
 .check-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .check-input:focus-visible + .check-box { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ==========================================================================
+   5. v2.2 blocks — callouts, rule tables, legal line
+   ========================================================================== */
+.callout { border-radius: 14px; background: var(--carbon); color: #fff; padding: 30px 32px; display: flex; flex-direction: column; gap: 12px; }
+.callout__title { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; }
+.callout__body { margin: 0; font-size: 15px; line-height: 1.65; color: var(--n300); max-width: 720px; }
+.callout__body a { color: #fff; text-decoration: underline; }
+.rule-table { display: flex; flex-direction: column; border-top: 2px solid var(--carbon); }
+.rule-row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--n200); align-items: baseline; }
+.rule-row__term { font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 15px; color: var(--carbon); }
+.rule-row__term--mono { font-family: ui-monospace, monospace; font-weight: 400; font-size: 13px; }
+.rule-row__text { font-size: 14.5px; line-height: 1.65; color: var(--n600); }
+.legal { margin: 0; font-size: 12px; line-height: 1.6; color: var(--n500); max-width: 760px; }
