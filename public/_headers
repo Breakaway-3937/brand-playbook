@@ -3,11 +3,13 @@
 #
 # The Content-Security-Policy is strict because the site has no inline styles or
 # scripts: everything loads from this origin. blob: is for the layout studio
-# (uploaded photo preview and the PNG download). If a change adds an inline
-# <script> or style="", the browser will block it; move it into css/ or js/.
+# (uploaded photo preview and the PNG download). cloudflareinsights.com is
+# Cloudflare Web Analytics, which the bh-stack.com zone injects into every page.
+# If a change adds an inline <script> or style="", the browser will block it;
+# move it into css/ or js/.
 
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
