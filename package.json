@@ -14,8 +14,8 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {
-    "html-validate": "~11.24.0",
-    "wrangler": "~4.169.0"
+    "html-validate": "~11.25.0",
+    "wrangler": "~4.171.0"
   },
   "engines": {
     "node": ">=22"
